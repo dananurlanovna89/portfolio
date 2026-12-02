@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solar radiation in Almaty · Dana Beisbayeva</title><link rel="stylesheet" href="../css/site.css"></head>
+<body>
+<header class="top"><div class="wrap"><div class="in">
+<a class="brand" href="../index.html"><i>DB</i>Dana Beisbayeva</a>
+<nav aria-label="Main"><a href="../index.html#about">About</a><a class="on" href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a><a href="../index.html#experience">Experience</a><a href="../index.html#certificates">Certificates</a><a href="../index.html#contact">Contact</a></nav>
+<a class="btn sm navbtn" href="../index.html#contact">Get in touch</a>
+</div></div></header>
+<main>
+<section class="band phead" id="top"><div class="wrap">
+<div class="crumb"><a href="../index.html#projects">Projects</a> / Solar radiation in Almaty</div>
+<h1>How much of Almaty's hourly sunlight can weather and time explain?</h1><p class="sum">Three years of hourly weather data from a public API, five regression models, and a look at which features actually matter for predicting solar radiation.</p><div class="meta"><span>Individual project</span><span>SDS 307 Modern Regression Analysis</span><span>Python · requests · pandas · scikit-learn · statsmodels</span></div>
+<div class="btns"><a class="btn" href="../notebooks/solar-radiation-almaty.html">Open the notebook</a><a class="btn ghost" href="#result">Jump to the result</a></div>
+</div></section>
+<div class="subnav"><div class="in" data-spy><a href="#question">Question</a><a href="#data">Data</a><a href="#method">Method</a><a href="#result">Main result</a><a href="#learned">What I learned</a><a href="#files">Code &amp; data</a></div></div>
+<section class="band"><div class="wrap pgrid">
+<article class="story"><section id="question"><h2><small>1</small>Question</h2><p>To what extent can weather conditions, time of day, season and weather type explain <b>hourly shortwave solar radiation</b> (W/m²) in Almaty? This matters for anyone making a first estimate of solar energy potential in the city.</p></section><section id="data"><h2><small>2</small>Data</h2><ul>
+<li><b>Source:</b> <a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo Historical Weather API</a>, collected with Python <code>requests</code>, one request per year with a pause between requests.</li>
+<li><b>One row</b> is one hour at the grid point nearest to Almaty (43.27° N, 76.95° E, 817 m).</li>
+<li><b>Size:</b> 26,304 rows (every hour from 1 January 2023 to 31 December 2025), 33 raw columns plus 17 engineered ones. No values were missing.</li>
+<li><b>Target:</b> shortwave radiation in W/m². <b>Predictors:</b> 27 weather variables (temperature, humidity, cloud cover at three heights, rain, snow, wind, soil temperature and moisture and more) plus time features.</li>
+</ul></section><section id="method"><h2><small>3</small>Method</h2><ul>
+<li><b>Feature engineering:</b> hour, month, season and day of year; sine and cosine versions of hour and day of year so that 23:00 sits next to 00:00 and December next to January; wind direction as sine/cosine; weather codes as categories.</li>
+<li><b>Five models</b> on the same 80/20 split: simple linear regression on cloud cover, multiple linear regression (32 predictors), multiple regression with categorical dummies (season, time of day, weather type), polynomial regression of degree 2, and a combined model.</li>
+<li>Scaling and encoding inside scikit-learn pipelines fitted on training data only. Direct and diffuse radiation were excluded because they are parts of the target.</li>
+<li><b>statsmodels OLS</b> for coefficients and residual diagnostics (residuals vs fitted values, Q-Q plot).</li>
+</ul></section><section id="result"><h2><small>4</small>Main result</h2><div class="kpis">
+<div class="panel kpi"><b>R² 0.859</b><span>best model on 5,261 test hours</span></div>
+<div class="panel kpi"><b>75 W/m²</b><span>average absolute error (MAE)</span></div>
+<div class="panel kpi"><b>R² 0.024</b><span>cloud cover alone</span></div></div>
+<p>Multiple regression with categorical variables is the best of the five models: it explains about 86% of the variation in hourly radiation, with an average error of about 75 W/m². Cloud cover on its own explains almost nothing, because it cannot tell a clear night from a clear afternoon; adding the time-of-day cycle is what makes the models work. More complex polynomial models did not beat the simpler linear one.</p>
+<h3 style="margin-top:18px">Test error by model (RMSE, W/m², lower is better)</h3>
+<div class="bars" role="img" aria-label="Test RMSE by model in W/m²"><div class="bar best"><span>Multiple + categories</span><div class="track"><div class="fill" style="width:38.1%"></div></div><span class="v">93.14</span></div><div class="bar"><span>Multiple linear</span><div class="track"><div class="fill" style="width:40.5%"></div></div><span class="v">99.06</span></div><div class="bar"><span>Combined</span><div class="track"><div class="fill" style="width:51.6%"></div></div><span class="v">126.22</span></div><div class="bar"><span>Polynomial, degree 2</span><div class="track"><div class="fill" style="width:61.6%"></div></div><span class="v">150.83</span></div><div class="bar"><span>Simple (cloud cover)</span><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="v">244.69</span></div></div>
+<figure class="fig"><img src="../img/solar-monthly.png" alt="Line chart of mean shortwave radiation by month, rising from about 66 W/m² in December to about 275 W/m² in July">
+<figcaption>Key plot: average hourly radiation by month, 2023–2025, including night hours. July averages 275 W/m², about four times December's 66 W/m².</figcaption></figure>
+<figure class="fig"><img src="../img/solar-features.png" alt="Line chart of adjusted R squared as features are added; it jumps from 0.03 to 0.64 at the third feature">
+<figcaption>Adjusted R² as features are added one by one. The jump at feature 3 is the hour-of-day cosine: time representation matters more than any single weather variable.</figcaption></figure></section><section id="learned"><h2><small>5</small>What I learned</h2><p>How time is encoded can matter more than how complex the model is: cyclical sine/cosine features did more than polynomial terms. I also learned that a random split of hourly data can be optimistic, because neighbouring hours are similar; next time I would train on earlier years and test on a later one.</p></section>
+<nav class="pager" aria-label="Other projects">
+<a class="panel" href="chicago-food-inspections.html"><small>← Previous project</small>Chicago food inspections</a>
+<a class="panel next" href="bookworm.html"><small>Next project →</small>Bookworm: flip.kz book market</a>
+</nav></article>
+<aside class="panel side" id="files"><h3>Code &amp; data</h3><div class="btns"><a class="btn " href="../notebooks/solar-radiation-almaty.html">Notebook (view online)</a><small>All outputs from the last full run</small><a class="btn ghost" href="https://drive.google.com/drive/folders/1AdJ04SfRxH0Tw99NC77k3DipqdV4PeCm?usp=sharing">Data on Google Drive</a><small>Raw and cleaned CSV, 26,304 rows each</small><a class="btn ghost" href="https://open-meteo.com/en/docs/historical-weather-api">Data source: Open-Meteo API</a><small>The notebook downloads it again</small><a class="btn ghost" href="../files/solar-radiation-report.pdf">Full written report (PDF)</a><small>All five models, diagnostics and limitations</small></div></aside>
+</div></section>
+</main>
+<footer><div class="in"><a href="../index.html">← Back to the portfolio</a><span>© 2026 Dana Beisbayeva</span></div></footer>
+<a class="totop" href="#top" aria-label="Back to top">↑</a>
+<script src="../js/site.js"></script>
+</body></html>

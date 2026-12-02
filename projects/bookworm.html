@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bookworm · Dana Beisbayeva</title><link rel="stylesheet" href="../css/site.css"></head>
+<body>
+<header class="top"><div class="wrap"><div class="in">
+<a class="brand" href="../index.html"><i>DB</i>Dana Beisbayeva</a>
+<nav aria-label="Main"><a href="../index.html#about">About</a><a class="on" href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a><a href="../index.html#experience">Experience</a><a href="../index.html#certificates">Certificates</a><a href="../index.html#contact">Contact</a></nav>
+<a class="btn sm navbtn" href="../index.html#contact">Get in touch</a>
+</div></div></header>
+<main>
+<section class="band phead" id="top"><div class="wrap">
+<div class="crumb"><a href="../index.html#projects">Projects</a> / Bookworm</div>
+<h1>Bookworm: what drives book prices and popularity on flip.kz?</h1><p class="sum">A team project: we scraped the full book catalogue of flip.kz, one of Kazakhstan's largest online bookstores, cleaned it, tested three hypotheses about pricing and popularity, and summarised the market in Python charts and a Power BI dashboard.</p><div class="meta"><span>Team project with Lailya Mukhambetova, Tomiris Bakyt and Aizere Dauletbayeva</span><span>SDS 106 · Data Wrangling &amp; Visual Storytelling</span><span>requests · BeautifulSoup · pandas · seaborn · Plotly · Power BI</span></div>
+<div class="btns"><a class="btn" href="../notebooks/bookworm.html">Open the notebook</a><a class="btn ghost" href="#result">Jump to the result</a></div>
+</div></section>
+<div class="subnav"><div class="in" data-spy><a href="#question">Question</a><a href="#data">Data</a><a href="#method">Method</a><a href="#result">Main result</a><a href="#learned">What I learned</a><a href="#files">Code &amp; data</a></div></div>
+<section class="band"><div class="wrap pgrid">
+<article class="story"><section id="question"><h2><small>1</small>Question</h2><p>How are books priced on flip.kz, and are discounts, cover type, publication year and ratings related to price and popularity? We tested three hypotheses: (1) hardcover books have higher ratings and popularity; (2) the size of the discount grows with the price; (3) older books are cheaper and have more reviews.</p></section><section id="data"><h2><small>2</small>Data</h2><ul>
+<li><b>Source:</b> the public catalogue of <a href="https://www.flip.kz">flip.kz</a>, scraped with <code>requests</code> and <code>BeautifulSoup</code> across five genres: science fiction, novels, action, manga &amp; comics and biography.</li>
+<li><b>One row</b> is one book listing with 11 scraped fields: genre, title, price, discount, bonus points, cover, year, publisher, rating, number of reviews and stock status.</li>
+<li><b>Size:</b> 7,617 listings scraped; 7,616 after removing one duplicate, with 22 columns after cleaning and feature engineering.</li>
+<li>For a cross-comparison we joined a second book dataset from the reading site loveread by title; 659 books matched, which added descriptions, authors and page counts.</li>
+<li>Scraping was polite: we checked that the catalogue may be crawled, paused 1.2 seconds between requests and handled missing fields without crashing.</li>
+</ul></section><section id="method"><h2><small>3</small>Method</h2><ul>
+<li><b>Cleaning:</b> converted price strings such as "3 735 ₸" to numbers with regular expressions, parsed review counts and stock dates written in Russian, unified cover types into three groups, fixed impossible years, removed duplicates and flagged 287 price outliers with the IQR rule (kept, because collector editions are real products).</li>
+<li><b>Feature engineering:</b> original price before discount, savings in tenge, price and discount bands, and a popularity score = (rating / 5) × log(1 + number of reviews).</li>
+<li><b>Analysis:</b> group comparisons for each hypothesis, a correlation heatmap, distribution plots, publisher rankings, interactive Plotly charts and a Power BI dashboard.</li>
+<li><b>Price model:</b> linear regression and a random forest that predict a book's price from its genre, cover, publisher, year, rating, discount and stock status (80% of books for training, 20% for testing). Every column calculated from the price itself, such as bonus points or the original price, was removed first, so the model cannot simply read the answer.</li>
+</ul></section><section id="result"><h2><small>4</small>Main result</h2><div class="kpis">
+<div class="panel kpi"><b>2 of 3</b><span>hypotheses rejected; the third only partly confirmed</span></div>
+<div class="panel kpi"><b>23% vs 11%</b><span>average discount on books under 1,500 ₸ vs over 8,000 ₸</span></div>
+<div class="panel kpi"><b>4,652 ₸</b><span>median book price (mean 5,344 ₸)</span></div></div>
+<p><b>Hypothesis 1 rejected:</b> hardcovers have a slightly higher average rating than paperbacks (4.87 vs 4.80) but the lowest popularity score of the three cover types. <b>Hypothesis 2 rejected:</b> discounts go the other way, from 22.9% on budget books down to 11.1% on books over 8,000 ₸, so the store discounts cheap books to drive volume. <b>Hypothesis 3 partly confirmed:</b> books published before 2010 are much cheaper (2,719 ₸ vs 5,370 ₸) but have fewer reviews, not more (1.0 vs 4.3 on average). Popularity follows the number of reviews (correlation 0.73), not price or rating, and AST (1,984 books) and Eksmo (1,338) dominate the catalogue.</p>
+<p><b>Price model:</b> both models explain about 35% of the differences in price (R² = 0.35 on the test books), with an average error of about 1,600–1,700 ₸. Cover type, the manga &amp; comics genre and the discount matter most, which means that much of a book's price depends on things the catalogue does not record, such as page count or print quality.</p>
+<figure class="fig"><img src="../img/books-genre-price.png" alt="Box plots of book price by genre; manga and comics has the widest spread and the most expensive outliers">
+<figcaption>Key plot: price distribution by genre in tenge (₸) for all 7,616 books, with the market average as a dashed line. Most genres sit near or below the average; manga &amp; comics and biography have the widest spread.</figcaption></figure>
+<figure class="fig"><img src="../img/books-publishers.png" alt="Horizontal bar chart of the top 10 publishers by number of books; AST leads with 1,984, then Eksmo with 1,338">
+<figcaption>Top 10 publishers by number of books on flip.kz.</figcaption></figure></section><section id="learned"><h2><small>5</small>What I learned</h2><p>Real web data needs most of the effort in cleaning: prices, dates and review counts all arrived as Russian text. I also learned two lessons about checking results. Our first price models reached R² = 1.00 (a perfect fit) only because bonus points are calculated directly from the price (their correlation is 0.99997). This is called target leakage. After feedback we removed every price-based column and got an honest R² of 0.35. And an English sentiment tool (TextBlob) labelled all 659 Russian descriptions "neutral", which showed us that a tool must match the language of the data.</p></section>
+<nav class="pager" aria-label="Other projects">
+<a class="panel" href="solar-radiation-almaty.html"><small>← Previous project</small>Solar radiation in Almaty</a>
+<a class="panel next" href="chicago-food-inspections.html"><small>Next project →</small>Chicago food inspections</a>
+</nav></article>
+<aside class="panel side" id="files"><h3>Code &amp; data</h3><div class="btns"><a class="btn " href="../notebooks/bookworm.html">Notebook (view online)</a><small>Scraping, cleaning, analysis, charts and the corrected price model</small><a class="btn ghost" href="../data/flip_books_original.csv">Data (CSV, 1.3 MB)</a><small>7,617 scraped listings, 11 columns; put it next to the notebook</small><a class="btn ghost" href="../files/flipkz-team-report.pdf">Team report (PDF)</a><small>Scraping method and cleaning decisions</small></div></aside>
+</div></section>
+</main>
+<footer><div class="in"><a href="../index.html">← Back to the portfolio</a><span>© 2026 Dana Beisbayeva</span></div></footer>
+<a class="totop" href="#top" aria-label="Back to top">↑</a>
+<script src="../js/site.js"></script>
+</body></html>

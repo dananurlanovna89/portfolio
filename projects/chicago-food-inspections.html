@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chicago food inspections · Dana Beisbayeva</title><link rel="stylesheet" href="../css/site.css"></head>
+<body>
+<header class="top"><div class="wrap"><div class="in">
+<a class="brand" href="../index.html"><i>DB</i>Dana Beisbayeva</a>
+<nav aria-label="Main"><a href="../index.html#about">About</a><a class="on" href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a><a href="../index.html#experience">Experience</a><a href="../index.html#certificates">Certificates</a><a href="../index.html#contact">Contact</a></nav>
+<a class="btn sm navbtn" href="../index.html#contact">Get in touch</a>
+</div></div></header>
+<main>
+<section class="band phead" id="top"><div class="wrap">
+<div class="crumb"><a href="../index.html#projects">Projects</a> / Chicago food inspections</div>
+<h1>Predicting failed food inspections in Chicago</h1><p class="sum">A logistic regression study of whether a restaurant inspection will end in a Fail, using only information that is known before the inspector arrives, and of why a high accuracy can hide a weak model.</p><div class="meta"><span>Individual project</span><span>SDS 307 Modern Regression Analysis</span><span>Python · pandas · scikit-learn · seaborn</span></div>
+<div class="btns"><a class="btn" href="../notebooks/chicago-food-inspections.html">Open the notebook</a><a class="btn ghost" href="#result">Jump to the result</a></div>
+</div></section>
+<div class="subnav"><div class="in" data-spy><a href="#question">Question</a><a href="#data">Data</a><a href="#method">Method</a><a href="#result">Main result</a><a href="#learned">What I learned</a><a href="#files">Code &amp; data</a></div></div>
+<section class="band"><div class="wrap pgrid">
+<article class="story"><section id="question"><h2><small>1</small>Question</h2><p>Can the context of an inspection (the establishment's risk level, the reason for the inspection, the type of facility, its location and the date) predict whether a City of Chicago food inspection ends in <b>Fail</b> rather than <b>Pass</b>? And which of these factors are linked to higher odds of failing?</p></section><section id="data"><h2><small>2</small>Data</h2><ul>
+<li><b>Source:</b> City of Chicago, <a href="https://data.cityofchicago.org/Health-Human-Services/Food-Inspections/4ijn-s7e5">Food Inspections open dataset</a> (snapshot downloaded 24 November 2026).</li>
+<li><b>One row</b> is one inspection event. The same restaurant can appear in many rows.</li>
+<li><b>Size:</b> 318,725 records. I kept the 226,404 inspections with a clear Pass or Fail result; 27.1% of them are failures. Other results, such as "Pass with conditions" or "Out of business", were removed rather than forced into either class.</li>
+<li><b>Variables:</b> 9 predictors: risk level, inspection type, facility type, ZIP code, year, month, weekday, latitude and longitude. The written list of violations was deliberately left out, because it is recorded during the inspection and would reveal the answer (data leakage).</li>
+</ul></section><section id="method"><h2><small>3</small>Method</h2><ul>
+<li><b>Logistic regression</b>, because the target is yes/no and the model gives a probability plus odds ratios that are easy to explain to a non-technical reader.</li>
+<li>A <b>simple model</b> with two predictors (risk and inspection type) compared with a <b>full model</b> with all nine.</li>
+<li>A 70% / 30% stratified train–test split. All cleaning rules, such as grouping rare categories, filling missing values and scaling, were learned on the training part only.</li>
+<li><b>L2 regularization</b> strengths C = 0.01, 1 and 100 compared on a separate validation set taken from the training data, using ROC-AUC, so the test set stayed untouched for the final check.</li>
+<li>Besides accuracy I report recall, precision, F1 and ROC-AUC, because failures are the minority class.</li>
+</ul></section><section id="result"><h2><small>4</small>Main result</h2><div class="kpis">
+<div class="panel kpi"><b>72.9%</b><span>test accuracy, the same as always guessing "Pass"</span></div>
+<div class="panel kpi"><b>0.679</b><span>ROC-AUC of the full model (0.649 for the simple one)</span></div>
+<div class="panel kpi"><b>8% → 61%</b><span>share of failures caught when the threshold drops from 0.50 to 0.30</span></div></div>
+<p>The full model ranks risky inspections better than chance, but at the default 0.50 threshold it labels almost everything "Pass" and catches only 8% of real failures, so its 72.9% accuracy is no better than a model that always says "Pass". Complaint-driven inspections have about 2.1 times the odds of failing compared with routine canvass inspections, and re-inspections have much lower odds. These are associations, not causes.</p>
+<figure class="fig"><img src="../img/food-threshold.png" alt="Line chart: as the classification threshold rises from 0.2 to 0.6, recall for failures falls from about 0.85 to near 0 while precision rises from about 0.35 to 0.6">
+<figcaption>Key plot: precision, recall and F1 for the Fail class at different probability thresholds (held-out test set, 67,922 inspections). Lowering the threshold catches far more failures at the cost of more false alarms.</figcaption></figure>
+<figure class="fig"><img src="../img/food-odds.png" alt="Horizontal bar chart of odds ratios for failing by inspection type and risk level">
+<figcaption>Odds ratios from the simple model, relative to a routine canvass inspection of a high-risk establishment (odds ratio = 1). Bars above 1 mean higher odds of failing.</figcaption></figure></section><section id="learned"><h2><small>5</small>What I learned</h2><p>A model can look acceptable on accuracy and still be useless for the real goal when one class dominates. I learned to compare every model with a trivial baseline, to report recall and ROC-AUC next to accuracy, and that the decision threshold must be chosen on validation data from the real cost of a missed failure.</p></section>
+<nav class="pager" aria-label="Other projects">
+<a class="panel" href="bookworm.html"><small>← Previous project</small>Bookworm: flip.kz book market</a>
+<a class="panel next" href="solar-radiation-almaty.html"><small>Next project →</small>Solar radiation in Almaty</a>
+</nav></article>
+<aside class="panel side" id="files"><h3>Code &amp; data</h3><div class="btns"><a class="btn " href="../notebooks/chicago-food-inspections.html">Notebook (view online)</a><small>Runs top to bottom; re-run to check before publishing</small><a class="btn ghost" href="../data/Food_Inspections_20261124.zip">Data used in the notebook (ZIP, 6 MB)</a><small>318,725 rows, the 9 columns the notebook reads; unzip next to the notebook</small><a class="btn ghost" href="https://data.cityofchicago.org/Health-Human-Services/Food-Inspections/4ijn-s7e5">Data: Chicago Data Portal</a><small>Original source, all 17 columns, 357 MB</small><a class="btn ghost" href="https://drive.google.com/file/d/1JHtxRsXdXIqYshBQZrpX92X_CY0958xv/view?usp=sharing">Data: snapshot used here</a><small>Full original snapshot on Google Drive</small><a class="btn ghost" href="../files/chicago-food-inspections-report.pdf">Full written report (PDF)</a><small>Theory, all coefficients and limitations</small></div></aside>
+</div></section>
+</main>
+<footer><div class="in"><a href="../index.html">← Back to the portfolio</a><span>© 2026 Dana Beisbayeva</span></div></footer>
+<a class="totop" href="#top" aria-label="Back to top">↑</a>
+<script src="../js/site.js"></script>
+</body></html>

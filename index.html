@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dana Beisbayeva · Data Science</title>
+<meta name="description" content="Portfolio of Dana Beisbayeva, Statistics and Data Science student at SDU University: regression, classification, web scraping and data visualization projects.">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap"><div class="in">
+    <a class="brand" href="#about"><i>DB</i>Dana Beisbayeva</a>
+    <nav aria-label="Main" data-spy>
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn sm navbtn" href="#contact">Get in touch</a>
+  </div></div>
+</header>
+
+<main>
+<section class="band hero" id="about">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Data Analyst · Statistics &amp; Data Science student at SDU University</div>
+      <h1>Dana Beisbayeva</h1>
+      <p class="lead">I turn messy real-world data into clear and honest answers. I build regression and classification models, collect data from APIs and websites, and check that every result holds up: the right metric, a proper validation split and limits stated plainly.</p>
+      <p class="lead mute">For two years I have worked as an academic curator at JUZ40 EdTech, analysing student results and writing reports. Next I am starting a data analyst internship at the same company.</p>
+      <div class="btns" style="margin-top:24px">
+        <a class="btn" href="#projects">View projects</a>
+        <a class="btn ghost" href="#certificates">Certificates</a>
+        <a class="btn ghost" href="#contact">Contact</a>
+      </div>
+      <div class="stats">
+        <div><b>3</b><span>end-to-end projects</span></div>
+        <div><b>2 years</b><span>in EdTech analytics</span></div>
+        <div><b>2</b><span>Coursera certificates</span></div>
+      </div>
+    </div>
+    <figure class="portrait">
+      <img src="img/dana.jpg" alt="Portrait of Dana Beisbayeva">
+      <figcaption><span>Kazakhstan</span><span>Python · SQL · R</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <div class="head">
+      <h2>Projects</h2>
+      <p>Each case study covers the question, the data, the method, the main result with its key plot and what I learned, with links to the full notebook and the data.</p>
+    </div>
+    <div class="projects">
+      <article class="panel card">
+        <a class="thumb" href="projects/chicago-food-inspections.html" aria-label="Open the Chicago food inspections case study"><img src="img/food-threshold.png" alt="Precision, recall and F1 by classification threshold"></a>
+        <div class="body">
+          <div class="tag">Classification · logistic regression</div>
+          <h3>Predicting failed food inspections in Chicago</h3>
+          <p>Can information known before an inspection predict a Fail? A study of why 73% accuracy can still be a weak result.</p>
+          <div class="metric"><b>0.679</b><span>ROC-AUC on 67,922 test inspections</span></div>
+          <div class="btns"><a class="btn sm" href="projects/chicago-food-inspections.html">Case study</a><a class="btn sm ghost" href="notebooks/chicago-food-inspections.html">Notebook</a></div>
+        </div>
+      </article>
+      <article class="panel card">
+        <a class="thumb" href="projects/solar-radiation-almaty.html" aria-label="Open the Almaty solar radiation case study"><img src="img/solar-monthly.png" alt="Average shortwave radiation by month in Almaty"></a>
+        <div class="body">
+          <div class="tag">Regression · API data collection</div>
+          <h3>Hourly solar radiation in Almaty</h3>
+          <p>How much of hourly sunlight can weather and time of day explain? Five regression models compared on three years of data.</p>
+          <div class="metric"><b>R² 0.859</b><span>best model on 5,261 test hours</span></div>
+          <div class="btns"><a class="btn sm" href="projects/solar-radiation-almaty.html">Case study</a><a class="btn sm ghost" href="notebooks/solar-radiation-almaty.html">Notebook</a></div>
+        </div>
+      </article>
+      <article class="panel card">
+        <a class="thumb" href="projects/bookworm.html" aria-label="Open the Bookworm case study"><img src="img/books-genre-price.png" alt="Book price distribution by genre on flip.kz"></a>
+        <div class="body">
+          <div class="tag">Web scraping · EDA · Power BI · team project</div>
+          <h3>Bookworm: the book market on flip.kz</h3>
+          <p>We scraped a Kazakhstan online bookstore and tested how price, discounts, ratings and publishers relate to each other.</p>
+          <div class="metric"><b>7,616</b><span>book listings scraped and cleaned</span></div>
+          <div class="btns"><a class="btn sm" href="projects/bookworm.html">Case study</a><a class="btn sm ghost" href="notebooks/bookworm.html">Notebook</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <div class="wrap">
+    <div class="head"><h2>Skills</h2><p>Dark tags mark my core toolkit; the rest come up in the projects above.</p></div>
+    <div class="skills">
+      <div class="panel"><h3>Programming &amp; data</h3>
+        <ul class="chips"><li class="core">Python</li><li class="core">SQL</li><li class="core">R</li><li class="core">pandas</li><li>NumPy</li><li>Jupyter / Google Colab</li></ul></div>
+      <div class="panel"><h3>Statistics &amp; machine learning</h3>
+        <ul class="chips"><li class="core">statsmodels</li><li class="core">scikit-learn</li><li>Linear &amp; polynomial regression</li><li>Logistic regression</li><li>L2 regularization</li><li>Decision trees &amp; random forests</li><li>Train / validation / test design</li><li>Precision, recall, F1, ROC-AUC</li><li>Residual diagnostics</li><li>Feature engineering</li></ul></div>
+      <div class="panel"><h3>Data collection &amp; cleaning</h3>
+        <ul class="chips"><li class="core">Web scraping (requests, BeautifulSoup)</li><li>REST APIs</li><li>Open government data</li><li>Regex text cleaning</li><li>Missing values &amp; outliers</li><li>Preventing data leakage</li></ul></div>
+      <div class="panel"><h3>Visualization &amp; reporting</h3>
+        <ul class="chips"><li class="core">Data visualization</li><li>matplotlib</li><li>seaborn</li><li>Plotly</li><li>Power BI</li><li>Google Analytics</li><li>Azure ML Studio</li><li>Analytical reports</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap">
+    <div class="head"><h2>Experience &amp; education</h2></div>
+    <div class="timeline">
+      <article class="job">
+        <div class="when">Upcoming</div>
+        <div><h3>Data Analyst Intern <span class="status">Next step</span></h3>
+          <div class="tag">JUZ40 EdTech</div>
+          <p style="margin-top:8px">Internship in the company's data analytics team, building on two years of work with its student performance data.</p></div>
+      </article>
+      <article class="job">
+        <div class="when">2024 – present</div>
+        <div><h3>Academic Curator</h3>
+          <div class="tag">JUZ40 EdTech · online education</div>
+          <ul>
+            <li>Analyse students' test and progress results on analytics dashboards built by the company's data analysts.</li>
+            <li>Prepare regular reports and analyses of student performance for the team.</li>
+            <li>Use the results to identify students who are falling behind and support them.</li>
+          </ul></div>
+      </article>
+      <article class="job">
+        <div class="when">Bachelor's degree</div>
+        <div><h3>Statistics and Data Science</h3>
+          <div class="tag">SDU University, Kazakhstan</div>
+          <p style="margin-top:8px">Coursework includes Modern Regression Analysis and Data Wrangling &amp; Visual Storytelling; all three projects come from this programme.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="certificates">
+  <div class="wrap">
+    <div class="head"><h2>Certificates</h2><p>Both certificates can be checked on Coursera with the verification links below.</p></div>
+    <div class="certs">
+      <article class="panel cert">
+        <a class="img" href="files/coursera-azure-ml-pipelines.pdf" aria-label="Open the Azure ML Studio certificate as PDF"><img src="img/cert-azure.jpg" alt="Coursera project certificate: Machine Learning Pipelines with Azure ML Studio, awarded to Dana Beisbayeva on 2 December 2026"></a>
+        <div class="body">
+          <h3>Machine Learning Pipelines with Azure ML Studio</h3>
+          <div class="issuer">Coursera guided project · issued 2 December 2026</div>
+          <div class="btns"><a class="btn sm" href="https://coursera.org/verify/EY2UARIZAZGS">Verify on Coursera</a><a class="btn sm ghost" href="files/coursera-azure-ml-pipelines.pdf">Open PDF</a></div>
+        </div>
+      </article>
+      <article class="panel cert">
+        <a class="img" href="files/coursera-google-analytics.pdf" aria-label="Open the Google Analytics certificate as PDF"><img src="img/cert-ga.jpg" alt="Coursera project certificate: Getting Started in Google Analytics, awarded to Dana Beisbayeva on 2 December 2026"></a>
+        <div class="body">
+          <h3>Getting Started in Google Analytics</h3>
+          <div class="issuer">Coursera guided project · issued 2 December 2026</div>
+          <div class="btns"><a class="btn sm" href="https://coursera.org/verify/2LR06CVYE7SD">Verify on Coursera</a><a class="btn sm ghost" href="files/coursera-google-analytics.pdf">Open PDF</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Contact</h2>
+      <p class="lead mute">I am open to data analyst internships and junior roles. Email is the best way to reach me.</p>
+    </div>
+    <div class="panel mailbox">
+      <div class="tag">Email</div>
+      <div class="addr">nurlanovnadana8926@gmail.com</div>
+      <div class="btns">
+        <a class="btn" href="mailto:nurlanovnadana8926@gmail.com">Send an email</a>
+        <button class="btn ghost" id="copy-mail" type="button" data-mail="nurlanovnadana8926@gmail.com">Copy address</button>
+      </div>
+      <p class="copied" id="copy-note" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="in"><span>© 2026 Dana Beisbayeva</span><span>All projects are my own work unless a teammate is named.</span></div></footer>
+<a class="totop" href="#about" aria-label="Back to top">↑</a>
+<script src="js/site.js"></script>
+</body>
+</html>
